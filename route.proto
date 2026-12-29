@@ -15,6 +15,18 @@ message Observation {
   float health = 2;
   float yaw = 3;
   float pitch = 4;
+  float attackStrength = 5;
+  bool onGround = 6;
+  bool isSprinting = 7;
+  bool isSneaking = 8;
+  float hurtTime = 9;
+
+  float x = 10;
+  float y = 11;
+  float z = 12;
+  float vx = 13;
+  float vy = 14;
+  float vz = 15;
 }
 
 message Input {
