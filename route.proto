@@ -7,7 +7,7 @@ option java_outer_classname = "RouteProto";
 package route;
 
 service Route {
-  rpc Init(Registration) returns (ArenaSettings) {}
+  rpc Init(Registration) returns (MatchSettings) {}
   rpc PollInput(BatchObservation) returns (BatchInput) {}
 }
 
@@ -15,7 +15,7 @@ message Registration {
   string instanceId = 1;
 }
 
-message ArenaSettings {
+message MatchSettings {
   int32 numMatches = 1;
   int32 maxTicks = 2;
   int32 rx = 3;
