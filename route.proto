@@ -20,6 +20,7 @@ message InitResponse {
   int32 maxTicks = 2;
   int32 rx = 3;
   int32 rz = 4;
+  bool naturalRegen = 5;
 }
 
 message BatchObservation {
