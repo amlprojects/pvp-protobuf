@@ -24,7 +24,7 @@ message ArenaSettings {
 }
 
 message BatchObservation {
-  int32 instanceId = 1;
+  string instanceId = 1;
   repeated MatchObservation matchObservations = 2;
 }
 message MatchObservation {
@@ -58,7 +58,7 @@ message ArenaObservation {
 }
 
 message BatchInput {
-  int32 instanceId = 1;
+  string instanceId = 1;
   repeated MatchInput matchInputs = 2;
 }
 message MatchInput {
