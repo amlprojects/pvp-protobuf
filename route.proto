@@ -21,6 +21,7 @@ message MatchSettings {
   int32 rx = 3;
   int32 rz = 4;
   bool naturalRegen = 5;
+  int32 height = 6;
 }
 
 message BatchObservation {
