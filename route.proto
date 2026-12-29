@@ -51,6 +51,7 @@ message AgentObservation {
   float vx = 13;
   float vy = 14;
   float vz = 15;
+  bool died = 16;
 }
 message ArenaObservation {
   int64 tick = 1;
