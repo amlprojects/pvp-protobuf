@@ -7,11 +7,21 @@ option java_outer_classname = "RouteProto";
 package route;
 
 service Route {
-  rpc PollInput(Observation) returns (Input) {}
+  rpc PollInput(BatchObservation) returns (BatchInput) {}
 }
 
-message Observation {
-  float attackCooldown = 1;
+message BatchObservation {
+  int32 batchId = 1;
+  repeated MatchObservation matchObservations = 2;
+}
+message MatchObservation {
+  int32 matchId = 1;
+  repeated AgentObservation agentObservations = 2;
+  ArenaObservation arenaObservation = 3;
+}
+message AgentObservation {
+  int32 agentId = 1;
+
   float health = 2;
   float yaw = 3;
   float pitch = 4;
@@ -28,16 +38,32 @@ message Observation {
   float vy = 14;
   float vz = 15;
 }
+message ArenaObservation {
+  int64 tick = 1;
+  int64 rx = 2;
+  int64 rz = 3;
+  int64 tickLimit = 4;
+}
 
-message Input {
-  bool forward = 1;
-  bool backward = 2;
-  bool left = 3;
-  bool right = 4;
-  bool jump = 5;
-  bool shift = 6;
-  bool sprint = 7;
-  float deltaYaw = 8;
-  float deltaPitch = 9;
-  bool attack = 10;
+message BatchInput {
+  int32 batchId = 1;
+  repeated MatchInput matchInputs = 2;
+}
+message MatchInput {
+  int32 matchId = 1;
+  repeated AgentInput agentInputs = 2;
+}
+message AgentInput {
+  int32 agentId = 1;
+
+  bool forward = 2;
+  bool backward = 3;
+  bool left = 4;
+  bool right = 5;
+  bool jump = 6;
+  bool shift = 7;
+  bool sprint = 8;
+  float deltaYaw = 9;
+  float deltaPitch = 10;
+  bool attack = 11;
 }
