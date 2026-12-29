@@ -64,6 +64,7 @@ message BatchInput {
 message MatchInput {
   int32 matchId = 1;
   repeated AgentInput agentInputs = 2;
+  bool reset = 3;
 }
 message AgentInput {
   int32 agentId = 1;
