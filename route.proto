@@ -7,11 +7,23 @@ option java_outer_classname = "RouteProto";
 package route;
 
 service Route {
+  rpc Init(InitRequest) returns (InitResponse) {}
   rpc PollInput(BatchObservation) returns (BatchInput) {}
 }
 
+message InitRequest {
+  string instanceId = 1;
+}
+
+message InitResponse {
+  int32 numMatches = 1;
+  int32 maxTicks = 2;
+  int32 rx = 3;
+  int32 rz = 4;
+}
+
 message BatchObservation {
-  int32 batchId = 1;
+  int32 instanceId = 1;
   repeated MatchObservation matchObservations = 2;
 }
 message MatchObservation {
@@ -42,11 +54,10 @@ message ArenaObservation {
   int64 tick = 1;
   int64 rx = 2;
   int64 rz = 3;
-  int64 tickLimit = 4;
 }
 
 message BatchInput {
-  int32 batchId = 1;
+  int32 instanceId = 1;
   repeated MatchInput matchInputs = 2;
 }
 message MatchInput {
