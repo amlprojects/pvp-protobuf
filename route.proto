@@ -15,6 +15,12 @@ message Registration {
   string instanceId = 1;
 }
 
+message StartingItem {
+  string itemId = 1;
+  int32 count = 2;
+  int32 slot = 3; // 0-8 hotbar, 36=boots, 37=leggings, 38=chestplate, 39=helmet, 40=offhand
+}
+
 message MatchSettings {
   int32 numMatches = 1;
   int32 maxTicks = 2;
@@ -23,6 +29,7 @@ message MatchSettings {
   bool naturalRegen = 5;
   int32 height = 6;
   bool liveDuel = 7;
+  repeated StartingItem startingInventory = 8;
 }
 
 message BatchObservation {
