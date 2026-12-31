@@ -1,13 +1,13 @@
 syntax = "proto3";
 
 option java_multiple_files = true;
-option java_package = "aml.pvpBridge";
+option java_package = "aml.pvpbridge";
 option java_outer_classname = "RouteProto";
 
 package route;
 
 service Route {
-  rpc Init(Registration) returns (MatchSettings) {}
+  rpc Init(Registration) returns (Settings) {}
   rpc PollInput(BatchObservation) returns (BatchInput) {}
 }
 
@@ -15,24 +15,47 @@ message Registration {
   string instanceId = 1;
 }
 
-message StartingItem {
-  string itemId = 1;
+// Kit items
+message KitEnchantment {
+  string id = 1;
+  int32 level = 2;
+}
+
+message KitItem {
+  string id = 1;
   int32 count = 2;
   int32 slot = 3; // 0-8 hotbar, 36=boots, 37=leggings, 38=chestplate, 39=helmet, 40=offhand
+  repeated KitEnchantment enchantments = 4;
+  string components = 5;
 }
 
-message MatchSettings {
+// Settings
+message ArenaConfig {
+  int32 rx = 1;
+  int32 rz = 2;
+  int32 height = 3;
+  int32 wallThickness = 4;
+}
+
+message MatchConfig {
+  int32 maxTicks = 1;
+  bool naturalRegeneration = 2;
+  repeated KitItem startingInventory = 3;
+  bool liveDuel = 4;
+}
+
+message ServerConfig {
   int32 numMatches = 1;
-  int32 maxTicks = 2;
-  int32 rx = 3;
-  int32 rz = 4;
-  bool naturalRegen = 5;
-  int32 height = 6;
-  bool liveDuel = 7;
-  repeated StartingItem startingInventory = 8;
-  int32 wallThickness = 9;
+  bool tickSprint = 2;
 }
 
+message Settings {
+  ArenaConfig arenaConfig = 1;
+  MatchConfig matchConfig = 2;
+  ServerConfig serverConfig = 3;
+}
+
+// Observations
 message BatchObservation {
   string instanceId = 1;
   repeated MatchObservation matchObservations = 2;
@@ -68,6 +91,7 @@ message ArenaObservation {
   int64 rz = 3;
 }
 
+// Inputs
 message BatchInput {
   string instanceId = 1;
   repeated MatchInput matchInputs = 2;
