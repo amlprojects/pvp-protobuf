@@ -30,6 +30,7 @@ message MatchSettings {
   int32 height = 6;
   bool liveDuel = 7;
   repeated StartingItem startingInventory = 8;
+  int32 wallThickness = 9;
 }
 
 message BatchObservation {
