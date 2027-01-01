@@ -8,7 +8,7 @@ package route;
 
 service Route {
   rpc Init(Registration) returns (Settings) {}
-  rpc PollInput(BatchObservation) returns (BatchInput) {}
+  rpc PollAction(BatchObservation) returns (BatchAction) {}
 }
 
 message Registration {
@@ -91,17 +91,17 @@ message ArenaObservation {
   int64 rz = 3;
 }
 
-// Inputs
-message BatchInput {
+// Actions
+message BatchAction {
   string instanceId = 1;
-  repeated MatchInput matchInputs = 2;
+  repeated MatchAction matchActions = 2;
 }
-message MatchInput {
+message MatchAction {
   int32 matchId = 1;
-  repeated AgentInput agentInputs = 2;
+  repeated AgentAction agentActions = 2;
   bool reset = 3;
 }
-message AgentInput {
+message AgentAction {
   int32 agentId = 1;
 
   bool forward = 2;
